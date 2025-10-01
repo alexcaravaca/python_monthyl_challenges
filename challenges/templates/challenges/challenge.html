@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block css_files %}
+    <link rel ="stylesheet" href="{% static "challenges/includes/challenge.css"%}">
+     <link rel ="stylesheet" href="{% static "challenges/includes/header.css"%}">
+{% endblock %}
+
+{% block page_title %}
+    {{ month | title }} Challenges
+{% endblock %}
+{% block content %}
+    {% include "Challenges/includes/header.html" %} 
+    <h1>This {{ month | title }}'s Challenge</h1>
+        {% if text is not None  %}
+        <h2>{{ text }}</h2>
+    {% else %}
+        <p class="fallback">There is no challenge for this month yet!</p>
+    {% endif %}
+{% endblock %}
